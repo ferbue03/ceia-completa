@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ceia Completa com R$100 · 3 cardápios para 6 pessoas</title>
+<meta name="claude:search" content="Página de vendas do guia Ceia Completa com R$100. Mostra headline, carrossel de imagens do produto, lista do que a pessoa recebe, bônus, preço, garantia, criadora e perguntas frequentes. Visual verde e creme com fonte Poppins, botões vermelhos de compra.">
+<meta name="description" content="A ceia de Natal inteira para 6 pessoas com R$100: cardápio, lista de compras na ordem do mercado e o custo de cada prato.">
+<meta property="og:title" content="Ceia Completa com R$100">
+<meta property="og:description" content="3 cardápios para 6 pessoas (R$50, R$100 e R$150) com lista de compras e cronograma da véspera.">
+<meta property="og:image" content="img/capa.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- PIXEL / SCRIPTS DE RASTREAMENTO: cole aqui o código da Nexofy e do Pixel do Meta -->
+
+<style>
+:root{--verde:#1d4b37;--verde-esc:#14261d;--vermelho:#c23b2a;--vermelho-h:#a83122;--creme:#f7f1e6;--papel:#fffdf8;--mostarda:#e2a73b;--tinta:#22211f;--cinza:#6f6a62;--linha:#e6dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--tinta);background:var(--creme);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.w{max-width:680px;margin:0 auto;padding:0 20px}
+section{padding-top:56px;padding-bottom:56px}
+h2{font-size:clamp(26px,6vw,36px);line-height:1.12;font-weight:800;letter-spacing:-.02em;color:var(--verde);margin-bottom:12px}
+.lead{font-size:17px;color:var(--cinza)}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--vermelho);margin-bottom:10px}
+
+/* topo */
+.topbar{background:var(--verde);color:#fff;text-align:center;font-size:14px;font-weight:500;padding:9px 12px}
+.topbar b{color:var(--mostarda)}
+.hero{padding-top:36px;padding-bottom:18px;text-align:center}
+.hero h1{font-size:clamp(34px,9.4vw,58px);line-height:1.02;font-weight:800;letter-spacing:-.03em;color:var(--verde)}
+.hero h1 .preco{display:inline-block;background:var(--vermelho);color:#fff;padding:0 .22em .04em;border-radius:.16em;transform:rotate(-2deg);margin-top:.08em}
+.hero p{font-size:18px;color:#4b4741;margin:18px auto 0;max-width:520px}
+
+/* carrossel */
+.car{position:relative;margin:26px auto 0;max-width:540px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;box-shadow:0 18px 40px rgba(40,30,10,.14)}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:center}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,253,248,.92);color:var(--verde);font-size:22px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.nav.prev{left:10px}.nav.next{right:10px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:#d4c9b6;cursor:pointer;padding:0}
+.dots button.on{background:var(--verde);width:24px;border-radius:9px}
+
+/* cta */
+.cta-box{text-align:center;padding-top:30px;padding-bottom:10px}
+.btn{display:block;width:100%;max-width:460px;margin:0 auto;background:var(--vermelho);color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:19px 24px;border-radius:14px;box-shadow:0 6px 0 var(--vermelho-h);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--vermelho-h)}
+.btn small{display:block;font-weight:500;font-size:13px;opacity:.9;margin-top:2px}
+.selos{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:13px;color:var(--cinza)}
+.selos span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--verde2,#2e6a4f);margin-right:7px;vertical-align:2px}
+
+/* recebe */
+.recebe{background:var(--papel)}
+.itens{list-style:none;margin-top:26px}
+.itens li{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--linha)}
+.itens li:last-child{border-bottom:1px solid var(--linha)}
+.num{flex:0 0 40px;height:40px;border-radius:12px;background:var(--verde);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.itens b{display:block;font-size:17px;font-weight:700}
+.itens span{font-size:15px;color:var(--cinza)}
+
+/* bônus */
+.bonus-grid{display:grid;gap:22px;margin-top:26px}
+.bonus{background:var(--papel);border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(40,30,10,.08)}
+.bonus .t{padding:18px 20px 22px}
+.bonus .t small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--vermelho)}
+.bonus .t b{display:block;font-size:19px;margin:2px 0 4px}
+.bonus .t p{font-size:15px;color:var(--cinza)}
+.gratis{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--verde);background:#e3eee7;padding:3px 10px;border-radius:999px}
+
+/* plano */
+.plano{background:var(--verde);color:#fff}
+.plano h2{color:#fff}
+.card{background:var(--papel);color:var(--tinta);border-radius:22px;padding:30px 24px;margin-top:24px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.card .nome{font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza)}
+.card .valor{font-size:64px;font-weight:800;letter-spacing:-.03em;color:var(--verde);line-height:1;margin:8px 0 2px}
+.card .valor sup{font-size:24px;vertical-align:28px;margin-right:4px}
+.card .valor sub{font-size:28px;vertical-align:baseline}
+.card .unico{font-size:14px;color:var(--cinza);margin-bottom:22px}
+.card ul{list-style:none;text-align:left;margin:0 auto 24px;max-width:400px}
+.card li{padding:9px 0 9px 30px;position:relative;font-size:15px;border-top:1px solid var(--linha)}
+.card li:before{content:"";position:absolute;left:4px;top:15px;width:7px;height:12px;border:solid var(--verde);border-width:0 3px 3px 0;transform:rotate(45deg)}
+
+/* garantia */
+.garantia .box{display:flex;gap:22px;align-items:center;background:var(--papel);border:2px dashed var(--mostarda);border-radius:20px;padding:26px 22px}
+.selo{flex:0 0 96px;height:96px;border-radius:50%;background:var(--mostarda);color:var(--verde);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+.selo b{font-size:38px}.selo span{font-size:12px;letter-spacing:.08em}
+.garantia h2{font-size:22px;margin-bottom:6px}
+.garantia p{font-size:15px;color:#4b4741}
+
+/* criadora */
+.criadora{background:var(--papel)}
+.bio{display:flex;gap:22px;align-items:flex-start;margin-top:20px}
+.foto{flex:0 0 120px;height:120px;border-radius:50%;background:#e6dccb center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--cinza);text-align:center}
+.bio p{font-size:16px;color:#4b4741;margin-bottom:10px}
+
+/* faq */
+details{background:var(--papel);border-radius:14px;margin-top:12px;padding:0 20px;box-shadow:0 4px 12px rgba(40,30,10,.05)}
+summary{list-style:none;cursor:pointer;font-weight:600;font-size:16px;padding:18px 28px 18px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:0;top:13px;font-size:24px;color:var(--vermelho);font-weight:600}
+details[open] summary:after{content:"–"}
+details p{padding:0 0 18px;font-size:15px;color:#4b4741}
+
+.final{text-align:center;padding-top:50px;padding-bottom:110px}
+.final h2{margin-bottom:22px}
+footer{text-align:center;font-size:12px;color:var(--cinza);padding:0 20px 100px}
+
+/* barra fixa no celular */
+.fixa{position:fixed;left:0;right:0;bottom:0;background:var(--papel);border-top:1px solid var(--linha);padding:10px 16px;display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s;z-index:10}
+.fixa.on{transform:none}
+.fixa .p{font-size:13px;line-height:1.2;color:var(--cinza)}
+.fixa .p b{display:block;font-size:20px;color:var(--verde)}
+.fixa a{flex:1;background:var(--vermelho);color:#fff;text-decoration:none;text-align:center;font-weight:700;padding:14px;border-radius:12px;font-size:16px}
+@media(min-width:760px){.bonus-grid{grid-template-columns:1fr 1fr}.fixa{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">Natal está chegando: monte sua lista <b>hoje</b> e vá ao mercado com tudo calculado.</div>
+
+<header class="hero w">
+  <h1>A ceia de Natal inteira, para 6 pessoas, com <span class="preco">R$100</span></h1>
+  <p>Cardápio pronto, lista de compras na ordem do mercado e o custo de cada prato. Você só compra e segue o passo a passo.</p>
+
+  <div class="car" aria-label="Fotos do produto">
+    <div class="track" id="track">
+      <img src="img/capa.png" alt="Capa do guia Ceia Completa com R$100">
+      <img src="img/tres-cardapios.png" alt="Os 3 cardápios: R$50, R$100 e R$150">
+      <img src="img/cardapio-100.png" alt="Página do cardápio de R$100 com o custo de cada prato">
+      <img src="img/lista.png" alt="Lista de compras separada por corredor do mercado">
+    </div>
+    <button class="nav prev" aria-label="Anterior" data-dir="-1">‹</button>
+    <button class="nav next" aria-label="Próxima" data-dir="1">›</button>
+  </div>
+  <div class="dots" id="dots"></div>
+</header>
+
+<div class="cta-box w">
+  <a class="btn checkout" href="#CHECKOUT">Quero minha ceia de R$100<small>R$14,90 · acesso na hora pelo e-mail</small></a>
+  <div class="selos"><span>Pagamento seguro</span><span>Pix ou cartão</span><span>Garantia de 7 dias</span></div>
+</div>
+
+<section class="recebe">
+  <div class="w">
+    <span class="kicker">O que você recebe</span>
+    <h2>Tudo o que precisa para a noite do dia 24</h2>
+    <p class="lead">Um PDF direto ao ponto, para abrir no celular dentro do mercado ou imprimir.</p>
+    <ul class="itens">
+      <li><div class="num">1</div><div><b>3 cardápios completos para 6 pessoas</b><span>Um de R$50, um de R$100 e um de R$150. Você escolhe pelo seu bolso.</span></div></li>
+      <li><div class="num">2</div><div><b>O custo de cada prato</b><span>Cada ingrediente entra na conta. Nada de "mais ou menos R$100".</span></div></li>
+      <li><div class="num">3</div><div><b>Lista de compras na ordem do mercado</b><span>Separada por corredor: hortifrúti, açougue, mercearia, doces e bebidas.</span></div></li>
+      <li><div class="num">4</div><div><b>Receitas simples, passo a passo</b><span>Pratos que dividem ingredientes: o mesmo frango vira o assado e o salpicão.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="w">
+  <span class="kicker">Bônus</span>
+  <h2>Leve também, sem pagar nada a mais</h2>
+  <div class="bonus-grid">
+    <div class="bonus"><img src="img/reveillon.png" alt="Bônus: Réveillon com as sobras da ceia" loading="lazy">
+      <div class="t"><small>Bônus 1</small><b>Réveillon com as sobras</b><p>O que sobrar do dia 24 vira o jantar do dia 31: torta, bolinho de arroz, sanduíche e a lentilha da virada.</p><span class="gratis">Grátis</span></div></div>
+    <div class="bonus"><img src="img/cronograma.png" alt="Bônus: Cronograma da véspera" loading="lazy">
+      <div class="t"><small>Bônus 2</small><b>Cronograma da véspera</b><p>O que comprar no dia 22, o que adiantar no dia 23 e o horário de cada prato no dia 24.</p><span class="gratis">Grátis</span></div></div>
+  </div>
+</section>
+
+<section class="plano" id="plano">
+  <div class="w">
+    <span class="kicker" style="color:var(--mostarda)">Plano</span>
+    <h2>Um preço só, menos que um prato da ceia</h2>
+    <div class="card">
+      <div class="nome">Ceia Completa com R$100</div>
+      <div class="valor"><sup>R$</sup>14<sub>,90</sub></div>
+      <div class="unico">pagamento único · acesso imediato</div>
+      <ul>
+        <li>3 cardápios para 6 pessoas (R$50, R$100 e R$150)</li>
+        <li>Custo de cada prato e lista por corredor</li>
+        <li>Receitas passo a passo</li>
+        <li>Bônus 1: Réveillon com as sobras</li>
+        <li>Bônus 2: Cronograma da véspera</li>
+      </ul>
+      <a class="btn checkout" href="#CHECKOUT">Quero minha ceia de R$100<small>Pix ou cartão · chega no seu e-mail</small></a>
+    </div>
+  </div>
+</section>
+
+<section class="garantia w">
+  <div class="box">
+    <div class="selo"><b>7</b><span>DIAS</span></div>
+    <div>
+      <h2>Garantia de 7 dias</h2>
+      <p>Abra o guia, veja os cardápios e a lista. Se não for para você, peça o reembolso em até 7 dias e recebe 100% do valor de volta, sem pergunta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="criadora">
+  <div class="w">
+    <span class="kicker">Quem está por trás</span>
+    <h2>Material prático, com a conta já feita</h2>
+    <div class="bio">
+      <div>
+        <p>O <b>Ceia Completa com R$100</b> é um guia de <b>Fernando Bueno</b>. A ideia é simples: criar materiais curtos e baratos que resolvem um problema de verdade, sem enrolação.</p>
+        <p>Aqui o problema é a ceia. Em vez de receita solta na internet, você recebe o cardápio fechado, a lista de compras e o custo de cada prato, para chegar no dia 24 sem susto no caixa do mercado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="w">
+  <span class="kicker">Dúvidas</span>
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Como eu recebo o guia?</summary><p>Logo depois do pagamento, o acesso chega no seu e-mail. No Pix é na hora; no cartão, assim que a compra for aprovada.</p></details>
+  <details><summary>Dá para fazer mesmo com R$100?</summary><p>Sim. Os valores são médias de supermercado de dezembro e cada ingrediente está na conta. O preço pode mudar um pouco na sua cidade, por isso você tem também o cardápio de R$50 e o de R$150.</p></details>
+  <details><summary>E se eu receber mais ou menos que 6 pessoas?</summary><p>As quantidades estão na lista. Para mais gente, é só aumentar na mesma proporção; para menos, diminuir.</p></details>
+  <details><summary>Preciso saber cozinhar bem?</summary><p>Não. São pratos de casa, com passo a passo simples e o horário de cada um no cronograma da véspera.</p></details>
+  <details><summary>Posso imprimir?</summary><p>Pode. O PDF funciona no celular e também sai bem impresso, inclusive a lista de compras.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pede o reembolso e recebe o valor de volta.</p></details>
+</section>
+
+<div class="final w">
+  <h2>Natal resolvido por R$14,90</h2>
+  <a class="btn checkout" href="#CHECKOUT">Quero minha ceia de R$100<small>acesso na hora · garantia de 7 dias</small></a>
+</div>
+
+<footer>Ceia Completa com R$100 · Pagamento processado pela Kiwify.<br>Este produto não tem vínculo com o Facebook ou a Meta.</footer>
+
+<div class="fixa" id="fixa"><div class="p">Acesso imediato<b>R$14,90</b></div><a class="checkout" href="#CHECKOUT">Quero minha ceia</a></div>
+
+<script>
+// Carrossel
+(function(){
+  var t=document.getElementById('track'),d=document.getElementById('dots'),n=t.children.length,i=0;
+  for(var k=0;k<n;k++){var b=document.createElement('button');b.setAttribute('aria-label','Imagem '+(k+1));(function(k){b.onclick=function(){go(k)}})(k);d.appendChild(b)}
+  function go(k){i=(k+n)%n;t.scrollTo({left:t.clientWidth*i,behavior:'smooth'})}
+  function mark(){i=Math.round(t.scrollLeft/t.clientWidth);[].forEach.call(d.children,function(b,k){b.className=k===i?'on':''})}
+  t.addEventListener('scroll',function(){clearTimeout(t._s);t._s=setTimeout(mark,60)});
+  document.querySelectorAll('.nav').forEach(function(b){b.onclick=function(){go(i+ +b.dataset.dir)}});
+  mark();
+  var auto=setInterval(function(){go(i+1)},4000);t.addEventListener('touchstart',function(){clearInterval(auto)},{passive:true});
+})();
+// Barra fixa no celular depois do primeiro botão
+(function(){var f=document.getElementById('fixa'),c=document.querySelector('.cta-box');
+  window.addEventListener('scroll',function(){f.classList.toggle('on',c.getBoundingClientRect().bottom<0)},{passive:true})})();
+// Repassa UTMs e parâmetros de clique da URL da página para o checkout
+(function(){
+  var q=location.search.slice(1);if(!q)return;
+  document.querySelectorAll('a.checkout').forEach(function(a){
+    if(a.getAttribute('href').charAt(0)==='#')return;
+    a.href+=(a.href.indexOf('?')>-1?'&':'?')+q;
+  });
+})();
+</script>
+</body>
+</html>
